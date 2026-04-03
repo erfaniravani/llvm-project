@@ -44,6 +44,11 @@
 #include "llvm/Target/TargetOptions.h"
 #include "llvm/Transforms/Scalar/LoopPassManager.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Passes/PassPlugin.h" // safe to include; provides PassPluginLibraryInfo
+namespace llvm {
+  void registerMirHelloPassCallbacks(PassBuilder &PB); // from MIRHello.cpp
+  // void registerMirSetRAPassCallbacks(PassBuilder &PB); // from MIRSetRAPass.cpp
+}
 
 namespace llvm {
 extern cl::opt<bool> PrintPipelinePasses;
@@ -156,6 +161,8 @@ int llvm::compileModuleWithNewPM(
   CGSCCAnalysisManager CGAM;
   ModuleAnalysisManager MAM;
   PassBuilder PB(Target.get(), PipelineTuningOptions(), std::nullopt, &PIC);
+  registerMirHelloPassCallbacks(PB);
+  // registerMirSetRAPassCallbacks(PB);
   PB.registerModuleAnalyses(MAM);
   PB.registerCGSCCAnalyses(CGAM);
   PB.registerFunctionAnalyses(FAM);
@@ -234,3 +241,4 @@ int llvm::compileModuleWithNewPM(
 
   return 0;
 }
+

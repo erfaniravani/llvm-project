@@ -95,6 +95,11 @@ void initializeRISCVO0PreLegalizerCombinerPass(PassRegistry &);
 
 FunctionPass *createRISCVPreLegalizerCombiner();
 void initializeRISCVPreLegalizerCombinerPass(PassRegistry &);
+
+FunctionPass *createMIRSetRAPass();
+void initializeMIRSetRAPassLegacyPass(PassRegistry&);
+
+FunctionPass *createRoccPacReturnMFPass();
 } // namespace llvm
 
 #endif

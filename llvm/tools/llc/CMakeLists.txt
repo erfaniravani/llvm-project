@@ -26,10 +26,15 @@ set(LLVM_LINK_COMPONENTS
 add_llvm_tool(llc
   llc.cpp
   NewPMDriver.cpp
-
+  MIRHello.cpp   
+  # MIRSetRAPass.cpp
   DEPENDS
   intrinsics_gen
   SUPPORT_PLUGINS
   )
 
 export_executable_symbols_for_plugins(llc)
+target_include_directories(llc PRIVATE
+  ${LLVM_SOURCE_DIR}/lib/Target/RISCV
+  ${LLVM_BINARY_DIR}/lib/Target/RISCV
+)

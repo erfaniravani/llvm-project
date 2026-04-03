@@ -1,4 +1,5 @@
 set(LLVM_LINK_COMPONENTS
+  RoccPac
   AllTargetsAsmParsers
   AllTargetsCodeGens
   AllTargetsDescs
@@ -38,3 +39,4 @@ add_llvm_tool(opt
   SUPPORT_PLUGINS
   )
 export_executable_symbols_for_plugins(opt)
+
